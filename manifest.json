@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Corretor PT-BR",
+  "version": "1.0.0",
+  "description": "Verifica e corrige a ortografia em português do Brasil no WhatsApp Web e em outros sites.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://api.languagetool.org/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{ "matches": ["<all_urls>"], "js": ["content.js"], "css": ["marca.css"], "run_at": "document_idle", "all_frames": true, "match_about_blank": true }],
+  "action": { "default_popup": "popup.html", "default_icon": "icone.png" },
+  "icons": { "128": "icone.png" }
+}
